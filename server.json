@@ -1,13 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.govauctions/govauctions",
-  "description": "US government-surplus auction search, sold-price comps, and Flip Score resale signals.",
-  "version": "1.0.0",
+  "title": "govauctions.app",
+  "description": "Live listings, sold prices and resale scores from GovAuctions.app, the public surplus-auction site.",
+  "version": "1.0.2",
   "repository": {
     "url": "https://github.com/benswork-space/govauctions-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://govauctions.app/developers",
+  "websiteUrl": "https://govauctions.app",
   "remotes": [
     {
       "type": "streamable-http",

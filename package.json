@@ -1,7 +1,7 @@
 {
   "name": "govauctions-mcp",
-  "version": "1.0.0",
-  "description": "MCP server for government-surplus auction data: live listings, sold-price comps, and Flip Score resale signals.",
+  "version": "1.0.2",
+  "description": "MCP server for GovAuctions.app, the public government-surplus auction site: live listings, sold-price comps, and Flip Score resale signals.",
   "type": "module",
   "bin": {
     "govauctions-mcp": "./govauctions-mcp.mjs"
@@ -24,7 +24,7 @@
     "auctions"
   ],
   "license": "MIT",
-  "homepage": "https://govauctions.app/developers",
+  "homepage": "https://govauctions.app",
   "repository": {
     "type": "git",
     "url": "https://github.com/benswork-space/govauctions-mcp.git"

@@ -1,8 +1,13 @@
 # GovAuctions MCP server
 
+[**GovAuctions.app**](https://govauctions.app) is a free public site for finding
+government surplus auctions: live listings from GSA and other government sellers,
+alongside what comparable lots actually sold for. This repo is its MCP server, a
+second front door onto the same data for agents and code.
+
 Agent-callable tools for **government-surplus auction data**: search live listings,
-pull real sold-price comps, and get a 0–100 Flip Score resale signal — the same
-engine behind [GovAuctions](https://govauctions.app).
+pull real sold-price comps, and get a 0–100 Flip Score resale signal, from the same
+engine behind the site.
 
 It exposes four read-only tools:
 
