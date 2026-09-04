@@ -9,7 +9,9 @@ Agent-callable tools for **government-surplus auction data**: search live listin
 pull real sold-price comps, and get a 0–100 Flip Score resale signal, from the same
 engine behind the site.
 
-It exposes four read-only tools:
+## Tools
+
+Four tools, all read-only.
 
 | Tool | What it does |
 |------|--------------|
@@ -18,7 +20,7 @@ It exposes four read-only tools:
 | `get_sold_comps` | Sold-price range (25th / median / 75th percentile) for a described item, from past government auctions. |
 | `get_flip_score` | Flip Score resale signal for a listing: estimated value, effective bid, and discount. |
 
-All tools are read-only. Get an API key (free tier available) at
+Get an API key (free tier available) at
 **https://govauctions.app/developers**.
 
 ## Use it (two ways)
