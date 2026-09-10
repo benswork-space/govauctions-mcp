@@ -7,6 +7,17 @@
  * REST API. It is intentionally a "second front door": every tool just forwards
  * to https://govauctions.app/api/v1 with your key. No SDK, no build step.
  *
+ * PREFER THE HOSTED SERVER. Most clients should use the remote MCP endpoint
+ * instead of this file — nothing to install, nothing to keep updated:
+ *
+ *   claude mcp add --transport http govauctions https://govauctions.app/api/mcp \
+ *     --header "Authorization: Bearer gak_YOUR_KEY"
+ *
+ * This stdio shim remains for clients that cannot add a remote MCP URL. Note one
+ * intentional difference: the hosted server answers get_sold_comps without a key
+ * (coverage + a qualitative band), whereas this shim forwards to the REST API and
+ * therefore needs a key for every tool.
+ *
  * Config (env):
  *   GOVAUCTIONS_API_KEY   required — your key from /developers/keys
  *   GOVAUCTIONS_API_BASE  optional — defaults to https://govauctions.app/api/v1
@@ -25,14 +36,14 @@ const TOOLS = [
   {
     name: "search_listings",
     description:
-      "Search live government-surplus auction listings (facts only — no images). Filter by country, state, category, source, keyword, and price.",
+      "Search live GSA federal-surplus auction listings (facts only — no images). Filter by state, category, keyword, and price. (Raw listings cover sanctioned federal sources; sold-price comps span the full market.)",
     inputSchema: {
       type: "object",
       properties: {
-        country: { type: "string", enum: ["US", "UK", "CA", "AU"], default: "US" },
-        state: { type: "string", description: "2-letter state/region code" },
+        country: { type: "string", enum: ["US"], default: "US" },
+        state: { type: "string", description: "2-letter state code" },
         category: { type: "string" },
-        source: { type: "string", description: "e.g. gsa, govdeals, publicsurplus" },
+        source: { type: "string", enum: ["gsa"], default: "gsa", description: "Sanctioned sources only (currently gsa)" },
         q: { type: "string", description: "Title keyword" },
         priceMin: { type: "number" },
         priceMax: { type: "number" },
@@ -44,7 +55,7 @@ const TOOLS = [
   },
   {
     name: "get_listing",
-    description: "Get one listing by its id (live or archived).",
+    description: "Get one live GSA listing by its id (facts only).",
     inputSchema: {
       type: "object",
       properties: { id: { type: "string" } },
@@ -55,7 +66,7 @@ const TOOLS = [
   {
     name: "get_sold_comps",
     description:
-      "Sold-price range (25th/median/75th percentile of final prices) for a described item, from past government auctions. Requires Starter plan or above.",
+      "Sold-price range (25th/median/75th percentile of final prices) for a described item, computed across the full government-surplus market in the US, UK, CA or AU. Available on all plans; draws down the plan's monthly valuation allowance.",
     inputSchema: {
       type: "object",
       properties: {
@@ -70,7 +81,7 @@ const TOOLS = [
   {
     name: "get_flip_score",
     description:
-      "Flip Score resale signal for a live listing: estimated value, effective bid, and discount. Requires Growth plan or above.",
+      "Flip Score resale signal for a live GSA listing (valued against the full-market comp archive): estimated value, effective bid, and discount. Available on all plans (call volume varies by tier).",
     inputSchema: {
       type: "object",
       properties: { id: { type: "string" } },
@@ -125,7 +136,7 @@ async function handle(msg) {
       return result(id, {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: { tools: {} },
-        serverInfo: { name: "govauctions", version: "1.0.0" },
+        serverInfo: { name: "govauctions", title: "govauctions.app", version: "1.0.2" },
       });
 
     case "ping":

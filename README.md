@@ -6,26 +6,32 @@ alongside what comparable lots actually sold for. This repo is its MCP server, a
 second front door onto the same data for agents and code.
 
 Agent-callable tools for **government-surplus auction data**: search live listings,
-pull real sold-price comps, and get a 0–100 Flip Score resale signal, from the same
+pull real sold-price comps from 170,000+ closed government auctions in the US, UK,
+Canada and Australia, and get a 0–100 Flip Score resale signal, from the same
 engine behind the site.
 
 ## Tools
 
-Four tools, all read-only.
+Eight tools on the hosted server, all read-only. The local npm package exposes
+the first four.
 
 | Tool | What it does |
 |------|--------------|
-| `search_listings` | Search live surplus auction listings (facts only). Filter by country, state, category, source, keyword, price. |
-| `get_listing` | Fetch one listing by id (live or archived). |
-| `get_sold_comps` | Sold-price range (25th / median / 75th percentile) for a described item, from past government auctions. |
+| `search_listings` | Search live GSA federal-surplus listings (facts only). Filter by state, category, keyword, price. |
+| `get_listing` | Fetch one live GSA listing by id. |
+| `get_sold_comps` | Sold-price range (25th / median / 75th percentile) for a described item, across the US, UK, CA or AU government-surplus market. |
 | `get_flip_score` | Flip Score resale signal for a listing: estimated value, effective bid, and discount. |
+| `get_sold_history` | The individual archived sales behind a comp number. |
+| `get_price_trend` | Month-by-month sold-price trend for a described item. |
+| `get_comp_coverage` | What can and cannot be priced, by category and market. |
+| `get_api_usage` | Your key's usage against its monthly allowance. |
 
 Get an API key (free tier available) at
 **https://govauctions.app/developers**.
 
 ## Use it (two ways)
 
-### 1. Hosted (remote) — no install
+### 1. Hosted (remote), no install. Recommended.
 
 Point any client that speaks remote MCP at the hosted Streamable HTTP endpoint:
 
@@ -37,30 +43,45 @@ Point any client that speaks remote MCP at the hosted Streamable HTTP endpoint:
 }
 ```
 
-`get_sold_comps` is open on the hosted endpoint; the other three tools read your
-key from the request. See the [developer docs](https://govauctions.app/developers).
+Claude Code:
 
-### 2. Local (stdio) — this file
+```sh
+claude mcp add --transport http govauctions https://govauctions.app/api/mcp \
+  --header "Authorization: Bearer gak_YOUR_KEY"
+```
 
-A dependency-free Node wrapper (Node 18+) over the REST Data API. Download
-[`govauctions-mcp.mjs`](./govauctions-mcp.mjs) and add it to your client:
+`get_sold_comps` answers on the hosted endpoint with no key at all; the other
+tools read your key from the request. See the
+[developer docs](https://govauctions.app/developers).
+
+### 2. Local (stdio) via npx
+
+For clients that cannot add a remote MCP URL. A dependency-free Node wrapper
+(Node 18+) over the REST Data API, published to npm as
+[`govauctions-mcp`](https://www.npmjs.com/package/govauctions-mcp):
 
 ```json
 {
   "mcpServers": {
     "govauctions": {
-      "command": "node",
-      "args": ["/absolute/path/to/govauctions-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "govauctions-mcp"],
       "env": { "GOVAUCTIONS_API_KEY": "gak_your_key" }
     }
   }
 }
 ```
 
+Or download [`govauctions-mcp.mjs`](./govauctions-mcp.mjs) and run it with
+`node /absolute/path/to/govauctions-mcp.mjs`.
+
 Config (env):
 
-- `GOVAUCTIONS_API_KEY` — required. Your key from https://govauctions.app/developers/keys
-- `GOVAUCTIONS_API_BASE` — optional. Defaults to `https://govauctions.app/api/v1`
+- `GOVAUCTIONS_API_KEY`: required. Your key from https://govauctions.app/developers/keys
+- `GOVAUCTIONS_API_BASE`: optional. Defaults to `https://govauctions.app/api/v1`
+
+The local wrapper forwards every call to the REST API, so unlike the hosted
+server it needs a key for every tool, including `get_sold_comps`.
 
 ## API
 
@@ -69,4 +90,4 @@ https://govauctions.app/api/v1/openapi.json
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT, see [LICENSE](./LICENSE).
