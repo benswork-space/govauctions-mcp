@@ -1,6 +1,6 @@
 {
   "name": "govauctions-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "MCP server for GovAuctions.app, the public government-surplus auction site: live listings, sold-price comps, and Flip Score resale signals.",
   "type": "module",
   "bin": {

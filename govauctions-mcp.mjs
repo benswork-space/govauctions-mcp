@@ -136,7 +136,16 @@ async function handle(msg) {
       return result(id, {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: { tools: {} },
-        serverInfo: { name: "govauctions", title: "govauctions.app", version: "1.0.2" },
+        serverInfo: {
+          name: "govauctions",
+          title: "govauctions.app",
+          version: "1.0.3",
+          icons: [
+            { src: "https://govauctions.app/icon.svg", mimeType: "image/svg+xml", sizes: ["any"] },
+            { src: "https://govauctions.app/icons/icon-512.png", mimeType: "image/png", sizes: ["512x512"] },
+          ],
+          websiteUrl: "https://govauctions.app",
+        },
       });
 
     case "ping":

@@ -3,12 +3,16 @@
   "name": "app.govauctions/govauctions",
   "title": "govauctions.app",
   "description": "Live listings, sold prices and resale scores from GovAuctions.app, the public surplus-auction site.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "repository": {
     "url": "https://github.com/benswork-space/govauctions-mcp",
     "source": "github"
   },
   "websiteUrl": "https://govauctions.app",
+  "icons": [
+    { "src": "https://govauctions.app/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://govauctions.app/icons/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
