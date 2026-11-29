@@ -6,20 +6,21 @@ alongside what comparable lots actually sold for. This repo is its MCP server, a
 second front door onto the same data for agents and code.
 
 Agent-callable tools for **government-surplus auction data**: search live listings,
-pull real sold-price comps from 170,000+ closed government auctions in the US, UK,
-Canada and Australia, and get a 0–100 Flip Score resale signal, from the same
+pull real sold-price comps from 520,000+ closed government auctions in the US, UK,
+Canada, Australia, Germany, France and the Netherlands, and get a 0–100 Flip Score resale signal, from the same
 engine behind the site.
 
 ## Tools
 
-Eight tools on the hosted server, all read-only. The local npm package exposes
+Nine tools on the hosted server, all read-only. The local npm package exposes
 the first four.
 
 | Tool | What it does |
 |------|--------------|
 | `search_listings` | Search live GSA federal-surplus listings (facts only). Filter by state, category, keyword, price. |
 | `get_listing` | Fetch one live GSA listing by id. |
-| `get_sold_comps` | Sold-price range (25th / median / 75th percentile) for a described item, across the US, UK, CA or AU government-surplus market. |
+| `get_sold_comps` | Sold-price range (25th / median / 75th percentile) for a described item, in any of seven markets: US, UK, CA, AU, DE, FR or NL. |
+| `get_sold_comps_batch` | `get_sold_comps` for up to 100 items in one call, each with its own market and filters. |
 | `get_flip_score` | Flip Score resale signal for a listing: estimated value, effective bid, and discount. |
 | `get_sold_history` | The individual archived sales behind a comp number. |
 | `get_price_trend` | Month-by-month sold-price trend for a described item. |
