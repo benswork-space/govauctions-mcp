@@ -1,5 +1,7 @@
 # GovAuctions MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-benswork-space-govauctions-mcp-fdeffb82/badge.svg)](https://www.tensorblock.co/mcp/servers/github-benswork-space-govauctions-mcp-fdeffb82)
+
 [**GovAuctions.app**](https://govauctions.app) is a free public site for finding
 government surplus auctions: live listings from GSA and other government sellers,
 alongside what comparable lots actually sold for. This repo is its MCP server, a
